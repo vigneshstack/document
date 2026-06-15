@@ -10,9 +10,12 @@ import {themes as prismThemes} from 'prism-react-renderer';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'My Site',
-  tagline: 'Dinosaurs are cool',
+  title: 'GSUS Documentation',
+  tagline: 'Discovery, Implementation, and Support Platform',
   favicon: 'img/gsus.png',
+  customFields: {
+    clerkPublishableKey: process.env.CLERK_PUBLISHABLE_KEY || 'pk_test_aG9uZXN0LW9wb3NzdW0tMTAuY2xlcmsuYWNjb3VudHMuZGV2JA',
+  },
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -83,21 +86,32 @@ const config = {
         respectPrefersColorScheme: true,
       },
       navbar: {
-        title: 'My Site',
+        title: 'GSUS',
         logo: {
-          alt: 'My Site Logo',
+          alt: 'GSUS Logo',
           src: 'img/gsus.png',
         },
         items: [
           {
             type: 'docSidebar',
-            sidebarId: 'tutorialSidebar',
+            sidebarId: 'discoverySidebar',
             position: 'left',
-            label: 'Tutorial',
+            label: 'Discovery',
           },
-          {to: '/blog', label: 'Blog', position: 'left'},
           {
-            href: 'https://github.com/facebook/docusaurus',
+            type: 'docSidebar',
+            sidebarId: 'implementationSidebar',
+            position: 'left',
+            label: 'Implementation',
+          },
+          {
+            type: 'docSidebar',
+            sidebarId: 'supportSidebar',
+            position: 'left',
+            label: 'Support',
+          },
+          {
+            href: 'https://github.com/vigneshstack/document.git',
             label: 'GitHub',
             position: 'right',
           },
@@ -110,25 +124,16 @@ const config = {
             title: 'Docs',
             items: [
               {
-                label: 'Tutorial',
-                to: '/docs/intro',
-              },
-            ],
-          },
-          {
-            title: 'Community',
-            items: [
-              {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+                label: 'Discovery',
+                to: '/docs/discovery/',
               },
               {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
+                label: 'Implementation',
+                to: '/docs/implementation/',
               },
               {
-                label: 'X',
-                href: 'https://x.com/docusaurus',
+                label: 'Support',
+                to: '/docs/support/',
               },
             ],
           },
@@ -136,17 +141,13 @@ const config = {
             title: 'More',
             items: [
               {
-                label: 'Blog',
-                to: '/blog',
-              },
-              {
                 label: 'GitHub',
-                href: 'https://github.com/facebook/docusaurus',
+                href: 'https://github.com/vigneshstack/document.git',
               },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} GSUS.`,
       },
       prism: {
         theme: prismThemes.github,

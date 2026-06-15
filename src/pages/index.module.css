@@ -1,23 +1,200 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
+/* Custom Hero Section */
+.heroContainer {
+  position: relative;
+  padding: 7rem 0;
+  overflow: hidden;
+  background-color: var(--ifm-background-color);
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
 
-.heroBanner {
-  padding: 4rem 0;
+.heroGradient {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 140%;
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.08) 0%, rgba(29, 78, 216, 0) 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+[data-theme='dark'] .heroGradient {
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, rgba(96, 165, 250, 0) 70%);
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background-color: rgba(29, 78, 216, 0.1);
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(29, 78, 216, 0.2);
+}
+
+[data-theme='dark'] .badge {
+  background-color: rgba(96, 165, 250, 0.15);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--ifm-color-primary) 30%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme='dark'] .title {
+  background: linear-gradient(135deg, var(--ifm-color-primary) 30%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 1.3rem;
+  color: var(--ifm-color-emphasis-700);
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.6;
+}
+
+.ctaButtons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Grid Section */
+.gridSection {
+  padding: 6rem 0;
+  background-color: var(--ifm-background-color);
+}
+
+.sectionTitle {
+  font-size: 2.2rem;
+  font-weight: 700;
   text-align: center;
+  margin-bottom: 4rem;
+  letter-spacing: -0.01em;
+}
+
+/* Custom Phase Cards */
+.phaseCard {
+  background: var(--ifm-card-background-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.phaseCard:hover {
+  transform: translateY(-5px);
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 12px 24px -10px rgba(29, 78, 216, 0.12);
 }
 
-.buttons {
+[data-theme='dark'] .phaseCard:hover {
+  box-shadow: 0 12px 24px -10px rgba(96, 165, 250, 0.2);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.cardHeader h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.iconWrapper {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: rgba(29, 78, 216, 0.08);
+  color: var(--ifm-color-primary);
+}
+
+[data-theme='dark'] .iconWrapper {
+  background-color: rgba(96, 165, 250, 0.12);
+}
+
+.cardDescription {
+  font-size: 0.95rem;
+  color: var(--ifm-color-emphasis-600);
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.cardList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  padding-top: 1.5rem;
+}
+
+.cardList li {
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+}
+
+.cardList li::before {
+  content: "✓";
+  color: var(--ifm-color-primary);
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.cardLink {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ifm-color-primary);
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s ease;
+  text-decoration: none !important;
+}
+
+.cardLink:hover {
+  opacity: 0.85;
+}
+
+@media screen and (max-width: 768px) {
+  .heroContainer {
+    padding: 4rem 0;
+  }
+  .title {
+    font-size: 2.5rem;
+  }
+  .subtitle {
+    font-size: 1.1rem;
+  }
+  .gridSection {
+    padding: 3rem 0;
+  }
 }
